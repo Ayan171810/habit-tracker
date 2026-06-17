@@ -1,0 +1,355 @@
+/* ===== RESET & BASE ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #f0f4ff;
+  color: #222;
+  min-height: 100vh;
+}
+
+/* ===== HEADER ===== */
+header {
+  background: linear-gradient(135deg, #6c8cff, #a78bfa);
+  color: white;
+  padding: 24px 32px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+header .tagline {
+  margin-top: 6px;
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+.month-selector {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.month-selector button {
+  background: rgba(255,255,255,0.3);
+  border: none;
+  color: white;
+  font-size: 1.4rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.month-selector button:hover {
+  background: rgba(255,255,255,0.5);
+}
+
+#monthLabel {
+  font-size: 1.2rem;
+  font-weight: 600;
+  min-width: 140px;
+  text-align: center;
+}
+
+/* ===== MAIN LAYOUT ===== */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+}
+
+.card h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: #444;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 8px;
+}
+
+/* ===== HABIT SETUP ===== */
+#habit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.habit-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f5f7ff;
+  border-radius: 8px;
+  padding: 8px 14px;
+}
+
+.habit-item span {
+  font-size: 0.95rem;
+}
+
+.habit-item .habit-num {
+  color: #888;
+  font-size: 0.85rem;
+  min-width: 24px;
+}
+
+.habit-item button {
+  background: none;
+  border: none;
+  color: #e55;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.add-habit-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.add-habit-row input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1.5px solid #dce1ff;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.add-habit-row input:focus {
+  border-color: #6c8cff;
+}
+
+.add-habit-row button {
+  background: #6c8cff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.add-habit-row button:hover {
+  background: #5570e0;
+}
+
+/* ===== TRACKER GRID ===== */
+#tracker-grid-wrapper {
+  overflow-x: auto;
+}
+
+#tracker-grid {
+  min-width: 900px;
+}
+
+.tracker-header-row,
+.tracker-row {
+  display: grid;
+  align-items: center;
+}
+
+.tracker-header-row {
+  background: #f0f3ff;
+  border-radius: 8px;
+  margin-bottom: 4px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: #555;
+}
+
+.tracker-row {
+  background: #fafbff;
+  margin-bottom: 3px;
+  border-radius: 6px;
+}
+
+.tracker-row:hover {
+  background: #f0f3ff;
+}
+
+.cell-num {
+  text-align: center;
+  font-size: 0.78rem;
+  color: #aaa;
+  padding: 6px 2px;
+}
+
+.cell-name {
+  font-size: 0.85rem;
+  padding: 6px 8px;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cell-day {
+  text-align: center;
+  padding: 4px 2px;
+}
+
+.cell-day input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  accent-color: #6c8cff;
+  cursor: pointer;
+}
+
+/* Week header bands */
+.week-band {
+  display: flex;
+  margin-bottom: 6px;
+}
+
+.week-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-right: 2px;
+}
+
+/* ===== WEEKLY BAR CHARTS ===== */
+.week-charts {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+}
+
+.week-charts > div {
+  flex: 1;
+  min-width: 120px;
+  text-align: center;
+}
+
+.week-charts p {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 6px;
+}
+
+/* ===== DONUT RINGS ===== */
+.donut-row {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.donut-row > div {
+  text-align: center;
+  width: 100px;
+}
+
+.donut-row p {
+  font-size: 0.8rem;
+  color: #666;
+  margin-top: 6px;
+}
+
+/* ===== SUMMARY STATS ===== */
+#summary-stats {
+  background: #f0f4ff;
+  border-radius: 10px;
+  padding: 12px 20px;
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+  color: #444;
+  font-weight: 600;
+}
+
+/* ===== PROGRESS TABLE ===== */
+#progress-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+#progress-table thead tr {
+  background: #e8ecff;
+}
+
+#progress-table th {
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 700;
+  color: #555;
+}
+
+#progress-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+#progress-table tbody tr:hover {
+  background: #f7f9ff;
+}
+
+.progress-bar-bg {
+  background: #e8ecff;
+  border-radius: 20px;
+  height: 10px;
+  min-width: 80px;
+}
+
+.progress-bar-fill {
+  height: 10px;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #6c8cff, #a78bfa);
+}
+
+/* ===== TOP HABITS ===== */
+#top-habits-list {
+  padding-left: 20px;
+}
+
+#top-habits-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 0.92rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+#top-habits-list li span {
+  color: #6c8cff;
+  font-weight: 700;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .week-charts {
+    flex-wrap: wrap;
+  }
+  .donut-row {
+    gap: 10px;
+  }
+}

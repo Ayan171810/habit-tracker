@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Habit Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>🌟 Habit Tracker</h1>
+    <p class="tagline">I am... <em>Focused, intentional, and ready for the month ahead.</em></p>
+    <div class="month-selector">
+      <button id="prevMonth">&#8249;</button>
+      <span id="monthLabel"></span>
+      <button id="nextMonth">&#8250;</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- SECTION 1: ADD HABIT -->
+    <section class="card" id="habit-setup">
+      <h2>📋 My Habits</h2>
+      <div id="habit-list"></div>
+      <div class="add-habit-row">
+        <input type="text" id="habitInput" placeholder="Add new habit..." />
+        <button id="addHabitBtn">+ Add</button>
+      </div>
+    </section>
+
+    <!-- SECTION 2: MONTHLY TRACKER GRID -->
+    <section class="card" id="tracker-section">
+      <h2>📅 Monthly Tracker</h2>
+      <div id="tracker-grid-wrapper">
+        <div id="tracker-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: WEEKLY BAR CHARTS -->
+    <section class="card" id="weekly-section">
+      <h2>📊 Weekly Progress</h2>
+      <div class="week-charts">
+        <div><p>Week 1</p><canvas id="chart-w1"></canvas></div>
+        <div><p>Week 2</p><canvas id="chart-w2"></canvas></div>
+        <div><p>Week 3</p><canvas id="chart-w3"></canvas></div>
+        <div><p>Week 4</p><canvas id="chart-w4"></canvas></div>
+        <div><p>Week 5</p><canvas id="chart-w5"></canvas></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: WEEK DONUT RINGS -->
+    <section class="card" id="donut-section">
+      <h2>🍩 Week Completion</h2>
+      <div class="donut-row">
+        <div><canvas id="donut-w1"></canvas><p>Week 1</p></div>
+        <div><canvas id="donut-w2"></canvas><p>Week 2</p></div>
+        <div><canvas id="donut-w3"></canvas><p>Week 3</p></div>
+        <div><canvas id="donut-w4"></canvas><p>Week 4</p></div>
+        <div><canvas id="donut-w5"></canvas><p>Week 5</p></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: DAILY PROGRESS TABLE -->
+    <section class="card" id="progress-section">
+      <h2>📈 Daily Progress</h2>
+      <div id="summary-stats"></div>
+      <table id="progress-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Goal</th>
+            <th>Percentage</th>
+            <th>Bar</th>
+            <th>Count</th>
+            <th>Longest Streak</th>
+          </tr>
+        </thead>
+        <tbody id="progress-body"></tbody>
+      </table>
+    </section>
+
+    <!-- SECTION 6: TOP HABITS -->
+    <section class="card" id="top-habits-section">
+      <h2>🏆 Top Habits This Month</h2>
+      <ol id="top-habits-list"></ol>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
